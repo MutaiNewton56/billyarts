@@ -4,6 +4,7 @@ import { studio } from '../../api/index.js';
 import { useStudio } from './StudioLayout.jsx';
 import Spinner from '../../components/ui/Spinner.jsx';
 import { shrinkImage } from '../../utils/images.js';
+import { focus } from '../../config/image-focus.js';
 
 export default function GalleryManager() {
   const { toast } = useStudio();
@@ -93,7 +94,7 @@ export default function GalleryManager() {
         <div className="works-grid">
           {works.map((w, i) => (
             <div key={w.id} className={`wcard ${w.published ? '' : 'hidden-work'}`}>
-              <div className="img"><img src={w.thumb_url} alt="" loading="lazy" /></div>
+              <div className="img"><img src={w.thumb_url} alt="" loading="lazy" style={focus(w.thumb_url)} /></div>
               <div className="body">
                 <input className="app-input" defaultValue={w.title} aria-label="Title" onBlur={(e) => e.target.value.trim() && e.target.value.trim() !== w.title && update(w, { title: e.target.value.trim() })} />
                 <input className="app-input" defaultValue={w.medium || ''} placeholder="Medium" aria-label="Medium" onBlur={(e) => e.target.value.trim() !== (w.medium || '') && update(w, { medium: e.target.value.trim() })} />

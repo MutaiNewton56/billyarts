@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { site as siteApi } from '../api/index.js';
 import { useReveal } from '../hooks/useReveal.js';
 import { useTitle } from '../hooks/useTitle.js';
+import { focus } from '../config/image-focus.js';
+import { starterWorks } from '@billyarts/shared/portfolio.js';
 
 const MARQUEE = ['Pencil realism', 'Portraits', 'Wildlife', 'Weddings', 'Events', 'Charcoal', 'Street', 'Commissions'];
 const LABELS = { art: 'Artwork', photo: 'Photograph' };
@@ -19,7 +21,10 @@ export default function Home() {
   const [open, setOpen] = useState(null); // index into `shown`
 
   useEffect(() => {
-    siteApi.gallery().then(setWorks).catch(() => setWorks([]));
+    // If the gallery is empty or the server can't be reached, show Billy's starting portfolio.
+    siteApi.gallery()
+      .then((list) => setWorks(list?.length ? list : starterWorks))
+      .catch(() => setWorks(starterWorks));
   }, []);
 
   const shown = useMemo(() => (works || []).filter((w) => filter === 'all' || w.category === filter), [works, filter]);
@@ -47,11 +52,11 @@ export default function Home() {
           </div>
           <div className="hero-art" aria-hidden="true">
             <figure className="f1 reveal-img" style={{ '--d': '.2s' }}>
-              <img src="/images/art-portrait-framed.jpg" alt="" fetchPriority="high" />
+              <img src="/images/art-portrait-framed.jpg" alt="" fetchPriority="high" style={focus('art-portrait-framed')} />
               <figcaption>Charcoal portrait</figcaption>
             </figure>
             <figure className="f2 reveal-img" style={{ '--d': '.5s' }}>
-              <img src="/images/photo-portrait-red-sm.jpg" alt="" />
+              <img src="/images/photo-portrait-red-sm.jpg" alt="" style={focus('photo-portrait-red')} />
               <figcaption>Portrait photography</figcaption>
             </figure>
             <div className="badge-wrap">
@@ -120,7 +125,7 @@ export default function Home() {
       <section className="section" id="about" style={{ background: 'var(--ink-2)' }}>
         <div className="shell about">
           <div className="portrait reveal">
-            <div className="frame reveal-img"><img src="/images/billy.jpg" alt="Portrait of Billy Rotich in a black suit and hat" loading="lazy" /></div>
+            <div className="frame reveal-img"><img src="/images/billy.jpg" alt="Portrait of Billy Rotich in a black suit and hat" loading="lazy" style={focus('billy')} /></div>
             <div className="caption">Billy Rotich</div>
           </div>
           <div>
@@ -154,7 +159,7 @@ export default function Home() {
           </div>
           <div className="services">
             <Link to="/commission" className="service reveal">
-              <img src="/images/art-portrait-client-sm.jpg" alt="A client seated beside her framed charcoal portrait" loading="lazy" />
+              <img src="/images/art-portrait-client-sm.jpg" alt="A client seated beside her framed charcoal portrait" loading="lazy" style={focus('art-portrait-client')} />
               <span className="num">01</span>
               <h3>Commission<br />an artwork</h3>
               <p>Send a photo and a story. Billy turns it into a hand-drawn realism piece, framed and delivered to your door or ready for collection.</p>
@@ -163,7 +168,7 @@ export default function Home() {
               <span className="btn btn--brass" style={{ alignSelf: 'flex-start' }}>Start a request <span className="arrow">→</span></span>
             </Link>
             <Link to="/booking" className="service reveal" style={{ '--d': '.12s' }}>
-              <img src="/images/photo-event-elder-sm.jpg" alt="An elder in a red knit hat and colourful shuka at a gathering" loading="lazy" />
+              <img src="/images/wedding-couple-sm.jpg" alt="A bride and groom smiling together in a garden, photographed by Billy" loading="lazy" style={focus('wedding-couple')} />
               <span className="num">02</span>
               <h3>Book event<br />photography</h3>
               <p>Weddings, ceremonies, launches and portraits. Professionally shot, carefully edited, delivered in a private online gallery.</p>

@@ -15,6 +15,7 @@ import { addDays, today, prettyDate, fromISO, daysUntil, timeRange } from '../ut
 import { money, billyWhatsApp, firstName } from '../utils/format.js';
 import { addClaimToken } from '../utils/storage.js';
 import { site } from '../config/site.js';
+import { focus } from '../config/image-focus.js';
 
 const EMPTY = {
   package: '', event_type: '', event_name: '', date: '', start_time: '10:00', hours: '', guests: '', venue: '', town: '',
@@ -145,7 +146,7 @@ export default function Booking() {
             <p className="lead reveal" style={{ '--d': '.3s' }}>Weddings, ceremonies, launches and portraits. Pick your date, tell Billy about the day, and he’ll confirm availability and send a quote.</p>
             <div className="assure reveal" style={{ '--d': '.4s' }}><span>Nairobi &amp; across Kenya</span><span>Edited private gallery</span><span>Reply within 24h</span></div>
           </div>
-          <figure className="thumb reveal-img" style={{ '--d': '.3s' }}><img src="/images/photo-street-bw-sm.jpg" alt="Black and white photograph of a man in a suit at an outdoor gathering" /></figure>
+          <figure className="thumb reveal-img" style={{ '--d': '.3s' }}><img src="/images/photo-street-bw-sm.jpg" style={focus('photo-street-bw')} alt="Black and white photograph of a man in a suit at an outdoor gathering" /></figure>
         </div>
       </section>
 

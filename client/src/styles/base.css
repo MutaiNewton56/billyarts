@@ -45,7 +45,7 @@ body::after {
   80% { transform: translate(3%, 3%); }
 }
 
-img { display: block; max-width: 100%; height: auto; }
+img { display: block; max-width: 100%; height: auto; object-position: 50% 20%; } /* cropped photos keep the top (faces); see config/image-focus.js */
 em, i { font-style: normal; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }

@@ -17,6 +17,7 @@ import { money, billyWhatsApp, firstName, capitalise } from '../utils/format.js'
 import { shrinkImage } from '../utils/images.js';
 import { addClaimToken } from '../utils/storage.js';
 import { site } from '../config/site.js';
+import { focus } from '../config/image-focus.js';
 
 const EMPTY = {
   style: '', size: '', subjects: 1, description: '', occasion: '', needed_by: '', delivery: '', address: '',
@@ -144,7 +145,7 @@ export default function Commission() {
             <p className="lead reveal" style={{ '--d': '.3s' }}>A person you love, a pet, a moment worth keeping. Describe it below and Billy will reply within 24 hours with a quote and a timeline.</p>
             <div className="assure reveal" style={{ '--d': '.4s' }}><span>Hand-drawn</span><span>Progress photos</span><span>From KSh 5,000</span></div>
           </div>
-          <figure className="thumb reveal-img" style={{ '--d': '.3s' }}><img src="/images/art-elephant-sm.jpg" alt="Graphite drawing of an elephant" /></figure>
+          <figure className="thumb reveal-img" style={{ '--d': '.3s' }}><img src="/images/art-elephant-sm.jpg" alt="Graphite drawing of an elephant" style={focus('art-elephant')} /></figure>
         </div>
       </section>
 
@@ -155,7 +156,7 @@ export default function Commission() {
               <FormGroup label="Style" error={errors.style} id="g-style">
                 <Choices
                   name="style" items={artStyles} value={f.style} onChange={pick('style')}
-                  render={(s) => (<><span className="thumb"><img src={`/images/${s.image}-sm.jpg`} alt="" loading="lazy" /></span><span className="t">{s.label}</span><span className="s">{s.sub}</span></>)}
+                  render={(s) => (<><span className="thumb"><img src={`/images/${s.image}-sm.jpg`} alt="" loading="lazy" style={focus(s.image)} /></span><span className="t">{s.label}</span><span className="s">{s.sub}</span></>)}
                 />
               </FormGroup>
               <FormGroup label="Paper size" error={errors.size} id="g-size">

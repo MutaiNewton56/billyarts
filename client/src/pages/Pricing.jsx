@@ -4,6 +4,7 @@ import { artPrices, artTerms, weddingPackages, sessionPackages, photoExtras, pho
 import { artSizes } from '@billyarts/shared/form-options.js';
 import { money } from '../utils/format.js';
 import { useTitle } from '../hooks/useTitle.js';
+import { focus } from '../config/image-focus.js';
 
 const PEOPLE = [1, 2, 3];
 const maxH = Math.max(...artSizes.map((s) => s.h));
@@ -11,7 +12,7 @@ const maxH = Math.max(...artSizes.map((s) => s.h));
 function PackageCard({ p, withImage }) {
   return (
     <article className={`pkg reveal ${p.featured ? 'is-featured' : ''}`}>
-      {withImage && <div className="pkg-img"><img src={`/images/${p.image}-sm.jpg`} alt="" loading="lazy" /></div>}
+      {withImage && <div className="pkg-img"><img src={`/images/${p.image}-sm.jpg`} alt="" loading="lazy" style={focus(p.image)} /></div>}
       <div className="pkg-body">
         {p.featured && <span className="pkg-flag">{withImage ? 'Most complete' : 'Ceremonies'}</span>}
         <h3>{p.name}</h3>
@@ -43,7 +44,7 @@ export default function Pricing() {
               <a href="#drawings">Drawings</a><a href="#weddings">Weddings</a><a href="#sessions">Photo sessions</a>
             </nav>
           </div>
-          <figure className="thumb reveal-img" style={{ '--d': '.3s' }}><img src="/images/wedding-walk-sm.jpg" alt="A bride walked down the aisle at a wedding photographed by Billy" /></figure>
+          <figure className="thumb reveal-img" style={{ '--d': '.3s' }}><img src="/images/wedding-walk-sm.jpg" style={focus('wedding-walk')} alt="A bride walked down the aisle at a wedding photographed by Billy" /></figure>
         </div>
       </section>
 
@@ -120,7 +121,7 @@ export default function Pricing() {
             </div>
             <Link to="/booking" className="btn reveal">Book a session <span className="arrow">→</span></Link>
           </div>
-          <div className="session-banner reveal-img"><img src="/images/outdoor-blue.jpg" alt="Bridal party in royal blue at an outdoor shoot by Billy" loading="lazy" /></div>
+          <div className="session-banner reveal-img"><img src="/images/outdoor-blue.jpg" alt="Bridal party in royal blue at an outdoor shoot by Billy" loading="lazy" style={focus('outdoor-blue')} /></div>
           <div className="sessions">{sessionPackages.map((p) => <PackageCard key={p.id} p={p} />)}</div>
           <div className="notes reveal">
             <h3 className="h3">Good to know</h3>
