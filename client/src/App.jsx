@@ -1,33 +1,45 @@
-function App() {
+import { Routes, Route, Navigate } from 'react-router-dom';
+import SiteLayout from './components/layout/SiteLayout.jsx';
+import Home from './pages/Home.jsx';
+import Pricing from './pages/Pricing.jsx';
+import Commission from './pages/Commission.jsx';
+import Booking from './pages/Booking.jsx';
+import Login from './pages/Login.jsx';
+import Account from './pages/Account.jsx';
+import NotFound from './pages/NotFound.jsx';
+import StudioLayout from './pages/studio/StudioLayout.jsx';
+import Overview from './pages/studio/Overview.jsx';
+import Requests from './pages/studio/Requests.jsx';
+import StudioCalendar from './pages/studio/StudioCalendar.jsx';
+import GalleryManager from './pages/studio/GalleryManager.jsx';
+
+export default function App() {
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
+    <Routes>
+      <Route element={<SiteLayout />}>
+        <Route index element={<Home />} />
+        <Route path="pricing" element={<Pricing />} />
+        <Route path="commission" element={<Commission />} />
+        <Route path="booking" element={<Booking />} />
+        <Route path="account" element={<Account />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+      <Route path="login" element={<Login />} />
 
-      <div className="max-w-lg w-full bg-white rounded-2xl shadow-xl p-10 text-center">
+      {/* Billy's dashboard */}
+      <Route path="studio" element={<StudioLayout />}>
+        <Route index element={<Overview />} />
+        <Route path="commissions" element={<Requests type="commission" key="commission" />} />
+        <Route path="bookings" element={<Requests type="booking" key="booking" />} />
+        <Route path="calendar" element={<StudioCalendar />} />
+        <Route path="gallery" element={<GalleryManager />} />
+      </Route>
 
-        <div className="w-16 h-16 bg-blue-600 rounded-2xl mx-auto mb-6 flex items-center justify-center">
-          <span className="text-white text-2xl font-bold">B</span>
-        </div>
-
-        <h1 className="text-3xl font-bold text-slate-900 mb-3">
-          Billy Full Stack
-        </h1>
-
-        <p className="text-slate-500 mb-6">
-          Your React frontend and Express backend are ready.
-        </p>
-
-        <div className="bg-green-50 text-green-700 rounded-lg p-4 font-medium">
-          Tailwind CSS is working!
-        </div>
-
-        <button className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors">
-          Get Started
-        </button>
-
-      </div>
-
-    </div>
+      {/* Old .html addresses from the first version of the site */}
+      <Route path="commission.html" element={<Navigate to="/commission" replace />} />
+      <Route path="booking.html" element={<Navigate to="/booking" replace />} />
+      <Route path="pricing.html" element={<Navigate to="/pricing" replace />} />
+      <Route path="admin.html" element={<Navigate to="/studio" replace />} />
+    </Routes>
   );
 }
-
-export default App;

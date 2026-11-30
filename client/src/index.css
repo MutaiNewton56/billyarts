@@ -1,46 +1,22 @@
 @import "tailwindcss";
 
-/* Global styles */
+/* billyarts design system (hand-written CSS, see src/styles/) */
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/home.css";
+@import "./styles/forms.css";
+@import "./styles/pricing.css";
+@import "./styles/app.css";
 
-:root {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  color: #111827;
-  background: #ffffff;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
+/* Brand colours & fonts as Tailwind utilities, e.g. `bg-ink text-brass font-display`.
+   Values match src/styles/tokens.css. */
+@theme {
+  --color-ink: #050505;
+  --color-ink-2: #0c0c0c;
+  --color-ink-3: #141414;
+  --color-bone: #ffffff;
+  --color-muted: #8f8f8f;
+  --color-brass: #fbbd07;
+  --font-display: "Exo 2", "Manrope", system-ui, sans-serif;
+  --font-sans: "Manrope", "Inter", system-ui, sans-serif;
 }

@@ -1,16 +1,34 @@
-# React + Vite
+# client/: billyarts website & studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + React Router 7 + Vite + Tailwind 4. In development, `/api` and `/uploads` are proxied to
+the server on port 5000 (see `vite.config.js`).
 
-Currently, two official plugins are available:
+```
+src/
+├── main.jsx · App.jsx        entry + all routes
+├── api/                      axios instance (client.js) + every server call (index.js)
+├── context/AuthContext.jsx   signed-in user, login/register/logout
+├── config/site.js            contact details, WhatsApp, M-Pesa
+├── components/
+│   ├── layout/               SiteLayout (header, footer, WhatsApp button), Cursor
+│   └── ui/                   Calendar, Choices, Stepper, Toggle, FormGroup, SuccessDialog, Icons
+├── hooks/                    useReveal (scroll animations), useDraft (saves forms), useTitle
+├── pages/                    Home, Pricing, Commission, Booking, Login, Account, NotFound
+│   └── studio/               Billy's dashboard: layout, Overview, Requests, RequestDrawer,
+│                             StudioCalendar, DaySheet, GalleryManager, whatsapp.js (message wording)
+├── styles/                   tokens.css (brand), base, home, forms, pricing, app
+└── utils/                    dates, format (money, WhatsApp links), images (resize before upload), storage
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Route | Page |
+| --- | --- |
+| `/` | Home + gallery |
+| `/pricing` | Price list |
+| `/commission` | Request a drawing (`?size=A3&subjects=2` pre-selects) |
+| `/booking` | Book a shoot (`?package=wedding-gold` pre-selects) |
+| `/login` | Sign in / create account (`?mode=register`, `?next=/studio`) |
+| `/account` | Client's requests |
+| `/studio/*` | Billy's dashboard (admin only) |
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+**Styling:** the design system is hand-written CSS in `src/styles/` (class names like `.btn`, `.shell`,
+`.card`). Tailwind is available too, with brand colours as utilities: `bg-ink`, `text-brass`, `font-display`.

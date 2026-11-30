@@ -24,3 +24,6 @@ npm-debug.log*
 # Generated files
 coverage/
 
+
+# Uploaded photos (back these up separately)
+server/uploads/

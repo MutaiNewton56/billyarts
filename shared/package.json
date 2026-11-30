@@ -1,0 +1,10 @@
+{
+  "name": "@billyarts/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prices, statuses and form options used by BOTH the client and the server.",
+  "exports": {
+    "./*": "./*"
+  }
+}
